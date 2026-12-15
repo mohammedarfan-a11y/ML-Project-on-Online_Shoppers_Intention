@@ -392,8 +392,8 @@ with tab5:
         st.success(f"Predicted Cluster: **{cluster_id}** — **{segment_label}**")
 '''
 
-with open("MdArfan_App_v2.py", "w") as f:
+with open("MdArfan_App_v3.py", "w") as f:
     f.write(code)
 
 assert "<" not in code and "unsafe_allow_html" not in code and "number_input" not in code
-print("Saved MdArfan_App_v2.py cleanly.")
+print("Saved MdArfan_App_v3.py cleanly.")
