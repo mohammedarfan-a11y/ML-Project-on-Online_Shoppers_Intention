@@ -18,7 +18,7 @@ st.set_page_config(page_title="Online Shoppers K-Means Clustering", layout="wide
 with st.sidebar:
     st.markdown("### Author Profile")
     try:
-        st.image(PROFILE_IMAGE_URL, caption="Arfan", use_container_width=True)
+        st.image(PROFILE_IMAGE_URL, use_container_width=True)
     except Exception:
         st.warning("Could not load profile image.")
     st.markdown(
