@@ -10,7 +10,6 @@ from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import StandardScaler
 
 PROFILE_IMAGE_URL = "https://i.postimg.cc/ZK2cj1wf/Arfan-2.jpg"
-
 st.set_page_config(page_title="Online Shoppers K-Means Clustering", layout="wide")
 
 # Sidebar Profile Card
