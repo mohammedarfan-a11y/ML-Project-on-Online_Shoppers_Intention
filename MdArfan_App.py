@@ -1,4 +1,4 @@
-code = '''import joblib
+import joblib
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -28,6 +28,7 @@ with st.sidebar:
         """
     )
     st.caption("Online Shoppers Intention — K-Means Clustering")
+
 st.write(
     "Interactive Streamlit app aligned with the K-Means clustering notebook workflow "
     "(Duplicate Removal, Feature Selection, StandardScaler, Elbow & Silhouette Selection, "
@@ -390,10 +391,3 @@ with tab5:
         cluster_id = int(kmeans.predict(scaled_sample)[0])
         segment_label = cluster_names.get(cluster_id, f"Cluster {cluster_id}")
         st.success(f"Predicted Cluster: **{cluster_id}** — **{segment_label}**")
-'''
-
-with open("MdArfan_App_v3.py", "w") as f:
-    f.write(code)
-
-assert "<" not in code and "unsafe_allow_html" not in code and "number_input" not in code
-print("Saved MdArfan_App_v3.py cleanly.")
