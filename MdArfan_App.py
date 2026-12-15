@@ -14,15 +14,22 @@ PROFILE_IMAGE_URL = "https://i.postimg.cc/ZK2cj1wf/Arfan-2.jpg"
 st.set_page_config(page_title="Online Shoppers K-Means Clustering", layout="wide")
 
 # Sidebar Profile Card
+# Sidebar Profile Card
 with st.sidebar:
     st.markdown("### Author Profile")
     try:
         st.image(PROFILE_IMAGE_URL, caption="Arfan", use_container_width=True)
     except Exception:
         st.warning("Could not load profile image.")
+    st.markdown(
+        """
+        **Mohammed Arfan**  
+        Parami University  
+        Statistics and Data Science  
+        Class of 2028
+        """
+    )
     st.caption("Online Shoppers Intention — K-Means Clustering")
-
-st.title("Online Shoppers Intention — K-Means Clustering App")
 st.write(
     "Interactive Streamlit app aligned with the K-Means clustering notebook workflow "
     "(Duplicate Removal, Feature Selection, StandardScaler, Elbow & Silhouette Selection, "
