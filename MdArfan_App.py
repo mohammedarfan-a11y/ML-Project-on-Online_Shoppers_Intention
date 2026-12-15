@@ -1,4 +1,4 @@
-import joblib
+code = '''import joblib
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -12,7 +12,6 @@ from sklearn.preprocessing import StandardScaler
 PROFILE_IMAGE_URL = "https://i.postimg.cc/ZK2cj1wf/Arfan-2.jpg"
 st.set_page_config(page_title="Online Shoppers K-Means Clustering", layout="wide")
 
-# Sidebar Profile Card
 # Sidebar Profile Card
 with st.sidebar:
     st.markdown("### Author Profile")
@@ -343,7 +342,7 @@ with tab5:
     )
 
     if pred_mode == "Select Existing Row from Cleaned Dataset":
-        row_idx = st.number_input("Row Index", min_value=0, max_value=len(X) - 1, value=0, step=1)
+        row_idx = st.slider("Row Index", min_value=0, max_value=len(X) - 1, value=0, step=1)
         sample_data = X.iloc[[int(row_idx)]]
         st.write("**Selected Session Features:**")
         st.dataframe(sample_data, use_container_width=True)
@@ -368,14 +367,21 @@ with tab5:
         input_vals = {}
         cols = st.columns(5)
         for idx, col_name in enumerate(feature_cols):
+            col_min = float(X[col_name].min())
+            col_max = float(X[col_name].max())
             if preset in presets_map:
                 default_val = float(presets_map[preset][idx])
             else:
                 default_val = float(X[col_name].median())
-            input_vals[col_name] = cols[idx % 5].number_input(
+            default_val = min(max(default_val, col_min), col_max)
+            is_rate = "Rate" in col_name or col_name == "SpecialDay"
+            input_vals[col_name] = cols[idx % 5].slider(
                 col_name,
+                min_value=col_min,
+                max_value=col_max,
                 value=default_val,
-                format="%.4f" if "Rate" in col_name or col_name == "SpecialDay" else "%.2f",
+                step=0.0001 if is_rate else 1.0,
+                format="%.4f" if is_rate else "%.2f",
             )
         sample_data = pd.DataFrame([input_vals])
 
@@ -384,3 +390,10 @@ with tab5:
         cluster_id = int(kmeans.predict(scaled_sample)[0])
         segment_label = cluster_names.get(cluster_id, f"Cluster {cluster_id}")
         st.success(f"Predicted Cluster: **{cluster_id}** — **{segment_label}**")
+'''
+
+with open("MdArfan_App_v2.py", "w") as f:
+    f.write(code)
+
+assert "<" not in code and "unsafe_allow_html" not in code and "number_input" not in code
+print("Saved MdArfan_App_v2.py cleanly.")
